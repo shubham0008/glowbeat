@@ -1,0 +1,16 @@
+# Your lights' keys, IDs and cloud API secrets: never publish these
+devices.json
+snapshot.json
+tinytuya.json
+tuya-raw.json
+*.json.bak
+
+# Private planning notes
+launch/
+
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
