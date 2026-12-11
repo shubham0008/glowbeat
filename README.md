@@ -25,9 +25,10 @@ other budget brands that use Tuya inside:
 
 Plus a command-line tool and a Claude (MCP) server to control the lights by name.
 
-<p align="center"><img src="docs/how-it-works.svg" alt="Animated diagram: the video's colour and the music's beat flow from the browser through the bridge to the light" width="720"></p>
+<p align="center"><img src="docs/demo.gif" alt="A Wipro Next light batten changing colour on every beat as the Hymn For The Weekend chorus plays in Chrome" width="560"></p>
+<p align="center"><sub>A real Wipro Next batten running the <i>Hymn For The Weekend</i> show: the build, then a white flash and Holi colours as the chorus starts. The video is in the corner.</sub></p>
 
-> Demo video: *coming soon*. The animation above is a diagram of how it works, not footage.
+<p align="center"><img src="docs/how-it-works.svg" alt="Animated diagram: the video's colour and the music's beat flow from the browser through the bridge to the light" width="720"></p>
 
 ```
 video in browser -> extension (picture + sound) -> bridge on 127.0.0.1 -> lights over Wi-Fi
