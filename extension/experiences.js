@@ -20,6 +20,9 @@
 var AmbientExperiences = (() => {
   const HOLI = ["#ff1f8e", "#ff7a00", "#ffd400", "#00c8c8", "#8a2be2", "#22cc44"];
   const WARM = ["#ff9a3c", "#ff5a6e", "#ffc04d"];
+  const FIRE = ["#ff1a1a", "#ff6a00", "#ffb000", "#ff006e"];
+  const NEON = ["#ff006e", "#00e5ff", "#ffe600", "#7a00ff", "#00ff6a"];
+  const CRAZY = { saturationBoost: 1.9, smoothing: 0.15, audioStrength: 0.85, beatPunch: 1, beatColour: "off" };
   const BURSTING = { saturationBoost: 1.8, smoothing: 0.2, audioStrength: 0.8, beatPunch: 0.9, beatColour: "off" };
 
   // Keyed by YouTube video id. Times were measured from the track's own sound
@@ -57,6 +60,46 @@ var AmbientExperiences = (() => {
         { at: 161.6, kind: "burst", ms: 700, colour: "#ffffff" },     // second drop
         { at: 203.6, kind: "blackout", ms: 800 },                      // a breath before...
         { at: 204.5, kind: "burst", ms: 900, colour: "#ffffff" },     // ...the final drop
+      ],
+    },
+
+    // OAFF, Divyam Sodhi - BAALMAA (Between Flowers): ~132 BPM, three drops, each set up by
+    // the bass cutting out. Colour jumps at most once a beat (~2.2 a second): no strobing.
+    Xs8ldPVTNYc: {
+      title: "BAALMAA", duration: 194.8, bpm: 132,
+      sections: [
+        { at: 0, name: "Petals", colour: "mix", palette: ["#ff3d7f", "#ffa500"], every: 8, hi: 0.35,
+          look: { smoothing: 0.8, audioStrength: 0.4, beatPunch: 0.1, beatColour: "off" } },
+        { at: 17.25, name: "Build", colour: "palette", palette: FIRE, every: 4, hi: 0.55,
+          look: { smoothing: 0.55, audioStrength: 0.6, beatPunch: 0.35, beatColour: "off" } },
+        { at: 25, name: "Build: rising", colour: "palette", palette: FIRE, every: 2, hi: 0.75,
+          look: { smoothing: 0.4, audioStrength: 0.7, beatPunch: 0.6, beatColour: "off" } },
+        { at: 32, name: "Drop 1", colour: "palette", palette: NEON, every: 1, jump: true, look: CRAZY },
+        { at: 62, name: "Drop 1: harder", colour: "palette", palette: [...NEON, ...FIRE], every: 1, jump: true, look: CRAZY },
+        { at: 92, name: "Breakdown", colour: "mix", palette: ["#3b1fd6", "#7a00ff"], every: 8, lo: 0, hi: 0.3,
+          look: { smoothing: 0.8, audioStrength: 0.5, beatPunch: 0.15, beatColour: "off" } },
+        { at: 96, name: "Rebuild", colour: "palette", palette: FIRE, every: 4, hi: 0.6,
+          look: { smoothing: 0.5, audioStrength: 0.7, beatPunch: 0.5, beatColour: "off" } },
+        { at: 104, name: "Rebuild: rising", colour: "palette", palette: FIRE, every: 2, jump: true, hi: 0.8,
+          look: { smoothing: 0.35, audioStrength: 0.8, beatPunch: 0.8, beatColour: "off" } },
+        { at: 108, name: "Drop 2", colour: "palette", palette: NEON, every: 1, jump: true, look: CRAZY },
+        { at: 137, name: "Between flowers", colour: "mix", palette: ["#3ddc84", "#00c9a7", "#ff3d7f"], every: 4, hi: 0.5,
+          look: { smoothing: 0.7, audioStrength: 0.6, beatPunch: 0.25, beatColour: "off" } },
+        { at: 152, name: "Final drop", colour: "palette", palette: [...NEON, ...FIRE, "#3ddc84"], every: 1, jump: true,
+          look: { ...CRAZY, saturationBoost: 2 } },
+        { at: 182, name: "Cut", colour: "mix", palette: ["#ff3d7f"], lo: 0, hi: 0.03,
+          look: { smoothing: 0.9, audioStrength: 0, beatPunch: 0, beatColour: "off" } },
+      ],
+      moments: [
+        { at: 30.3, kind: "blackout", ms: 1600 },                     // the bass cuts out...
+        { at: 32, kind: "burst", ms: 600, colour: "#ffffff" },        // ...drop 1
+        { at: 60.3, kind: "blackout", ms: 1600 },
+        { at: 62, kind: "burst", ms: 600, colour: "#ffffff" },
+        { at: 106.7, kind: "blackout", ms: 1200 },
+        { at: 108, kind: "burst", ms: 600, colour: "#ffffff" },       // drop 2
+        { at: 150.5, kind: "blackout", ms: 1400 },
+        { at: 152, kind: "burst", ms: 800, colour: "#ffffff" },       // final drop
+        { at: 181.6, kind: "burst", ms: 500, colour: "#ff3d7f" },     // last hit, then dark
       ],
     },
   };
@@ -122,7 +165,9 @@ var AmbientExperiences = (() => {
         if (pal.length) {
           const stepByTime = !beat && exp.bpm && t - lastStepT >= (60 / exp.bpm) * every * 1.5;
           if (beat) beats++;
-          if ((beat && beats % every === 0) || stepByTime) { index = (index + 1) % pal.length; lastStepT = t; }
+          // a beat right after a tempo step would change colour twice in a blink: skip it
+          const tooSoon = exp.bpm && t - lastStepT < 0.6 * (60 / exp.bpm);
+          if ((beat && beats % every === 0 && !tooSoon) || stepByTime) { index = (index + 1) % pal.length; lastStepT = t; }
           if (t < lastStepT) lastStepT = t;                       // seeked backwards
         }
         const c = pal.length ? hexToHs(pal[index]) : null;

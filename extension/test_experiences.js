@@ -60,4 +60,19 @@ test("hex colours convert", () => {
   assert.deepStrictEqual(E.hexToHs("#ff0000"), { h: 0, s: 1 });
   assert.strictEqual(E.hexToHs("#ffffff").s, 0);
 });
+test("never changes colour twice in a blink", () => {
+  for (const [id, x] of Object.entries(E.EXPERIENCES)) {
+    const p = E.player(x); let last = null, lastT = -1, fastest = 99;
+    for (let t = 0; t < x.duration; t += 0.02) {
+      const n = Math.round(t / 0.02);
+      const beat = Math.abs((t % (60 / x.bpm)) - 0.01) < 0.011 || n % 37 === 0;   // the beat plus stray hits
+      const before = E.sectionAt(x, t - 0.02), sc = p.update(t, beat), key = JSON.stringify(sc.colour || sc.mixColour);
+      if (key !== last) {
+        if (last !== null && sc.section === before) fastest = Math.min(fastest, t - lastT);   // not a section change
+        last = key; lastT = t;
+      }
+    }
+    assert(fastest > 0.25, `${id}: ${fastest.toFixed(2)} s`);
+  }
+});
 console.log(`\n${passed} passed`);
