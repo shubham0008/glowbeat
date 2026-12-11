@@ -128,6 +128,8 @@ claude mcp add glowbeat -- /ABSOLUTE/PATH/.venv/bin/python /ABSOLUTE/PATH/mcp_se
 
 ## 5. Sync the lights to video and music (the main event)
 
+<p align="center"><img src="docs/popup.png" alt="The Glowbeat popup: syncing a light during the Hymn For The Weekend show, with looks from Auto to Classical, brightness, colour and music sliders" width="290"></p>
+
 The `extension/` folder is a Chrome/Edge extension. When a video plays in your browser, it samples the video's colours about 12 times a second. It sends a smoothed colour to `ambient_bridge.py`, which drives the lights. When the video pauses or stops, the lights go back to how they were.
 
 ```
