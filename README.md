@@ -1,5 +1,11 @@
 # Glowbeat
 
+[![Tests](https://github.com/shubham0008/glowbeat/actions/workflows/tests.yml/badge.svg)](https://github.com/shubham0008/glowbeat/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Chrome extension](https://img.shields.io/badge/Chrome-extension-4285F4?logo=googlechrome&logoColor=white)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Local only](https://img.shields.io/badge/cloud-none-lightgrey)
+
 **Turn the cheap smart lights you already own into a light show for your videos and music.**
 
 Glowbeat makes Tuya-based Wi-Fi lights follow whatever is playing in your browser. That means
@@ -19,7 +25,9 @@ other budget brands that use Tuya inside:
 
 Plus a command-line tool and a Claude (MCP) server to control the lights by name.
 
-> Demo video: *coming soon*
+<p align="center"><img src="docs/how-it-works.svg" alt="Animated diagram: the video's colour and the music's beat flow from the browser through the bridge to the light" width="720"></p>
+
+> Demo video: *coming soon*. The animation above is a diagram of how it works, not footage.
 
 ```
 video in browser -> extension (picture + sound) -> bridge on 127.0.0.1 -> lights over Wi-Fi
@@ -185,7 +193,7 @@ Useful options:
 3. Run `node extension/test_experiences.js` (it checks every show is well formed), reload the
    extension, and play the video. The popup shows which section is playing.
 
-Pull requests with new shows are welcome.
+Pull requests with new shows are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Tests
 
@@ -205,6 +213,11 @@ node extension/test_experiences.js              # song shows
   so other computers and ordinary web pages can't drive your lights through it.
 - The extension reads the video's picture and sound inside your browser and sends only a colour
   and a brightness to the bridge. Nothing is uploaded anywhere.
+
+## Contributing
+
+Light reports, song shows and fixes are all welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a security problem? See [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

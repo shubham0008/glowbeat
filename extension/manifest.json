@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Glowbeat",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Syncs your Tuya-based smart lights (Smart Life, Wipro Next and more) to the video and music playing in your browser.",
   "permissions": [
     "storage"

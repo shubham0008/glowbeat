@@ -1,0 +1,33 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please never paste your devices.json, local keys or Tuya Access Secret here."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start the bridge with ...\n2. Play ...\n3. ..."
+  - type: input
+    id: light
+    attributes:
+      label: Light (brand and model)
+      placeholder: Wipro Next 20W LED Batten
+  - type: input
+    id: setup
+    attributes:
+      label: OS, Chrome version, Glowbeat version
+      placeholder: macOS 15, Chrome 131, extension 1.6.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Bridge output or popup error (remove any keys or IPs you'd rather not share)
+      render: text

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>How Glowbeat works</title>
+  <desc>A video's colour and the music's beats go from the browser, through the bridge on your computer, to the light.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="720" height="300" rx="16" fill="#14161c"/>
+
+  <!-- browser with a video whose scene colour changes -->
+  <g transform="translate(28 48)">
+    <rect width="220" height="150" rx="10" fill="#22252e" stroke="#3a3e4a"/>
+    <circle cx="14" cy="13" r="4" fill="#ff5f57"/><circle cx="28" cy="13" r="4" fill="#febc2e"/><circle cx="42" cy="13" r="4" fill="#28c840"/>
+    <rect x="10" y="26" width="200" height="114" rx="6" fill="#ff3d7f">
+      <animate attributeName="fill" dur="8s" repeatCount="indefinite" calcMode="discrete"
+               values="#ff3d7f;#00b4ff;#ffb000;#7a00ff" keyTimes="0;0.25;0.5;0.75"/>
+    </rect>
+    <polygon points="100,68 100,98 126,83" fill="#ffffff" opacity="0.85"/>
+    <!-- bass bars, pulsing at 120 BPM -->
+    <g fill="#ffffff" opacity="0.8">
+      <rect x="22" y="120" width="8" height="12"><animate attributeName="height" values="12;3;12" dur="0.5s" repeatCount="indefinite"/><animate attributeName="y" values="120;129;120" dur="0.5s" repeatCount="indefinite"/></rect>
+      <rect x="34" y="124" width="8" height="8"><animate attributeName="height" values="8;2;8" dur="0.5s" repeatCount="indefinite"/><animate attributeName="y" values="124;130;124" dur="0.5s" repeatCount="indefinite"/></rect>
+      <rect x="46" y="127" width="8" height="5"/>
+    </g>
+  </g>
+  <text x="138" y="226" fill="#c9cdd6" font-size="14" text-anchor="middle">Video in Chrome</text>
+  <text x="138" y="246" fill="#7d8390" font-size="12" text-anchor="middle">colour from the picture, beats from the bass</text>
+
+  <!-- arrow 1 with travelling dot -->
+  <path d="M258 123 H330" stroke="#3a3e4a" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle r="5" cy="123" fill="#ffffff"><animate attributeName="cx" values="258;330" dur="0.5s" repeatCount="indefinite"/></circle>
+
+  <!-- bridge -->
+  <g transform="translate(336 88)">
+    <rect width="96" height="70" rx="10" fill="#22252e" stroke="#3a3e4a"/>
+    <text x="48" y="31" fill="#c9cdd6" font-size="13" text-anchor="middle">bridge</text>
+    <text x="48" y="50" fill="#7d8390" font-size="11" text-anchor="middle">127.0.0.1</text>
+  </g>
+  <text x="384" y="226" fill="#c9cdd6" font-size="14" text-anchor="middle">Your computer</text>
+  <text x="384" y="246" fill="#7d8390" font-size="12" text-anchor="middle">no cloud</text>
+
+  <!-- arrow 2: Wi-Fi -->
+  <path d="M442 123 H514" stroke="#3a3e4a" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle r="5" cy="123" fill="#ffffff"><animate attributeName="cx" values="442;514" dur="0.5s" repeatCount="indefinite"/></circle>
+  <text x="478" y="110" fill="#7d8390" font-size="11" text-anchor="middle">Wi-Fi</text>
+
+  <!-- the light: a batten whose colour follows the scene and pulses on the beat -->
+  <g transform="translate(530 104)">
+    <rect x="-10" y="-14" width="182" height="66" rx="30" fill="#ff3d7f" filter="url(#blur)">
+      <animate attributeName="fill" dur="8s" repeatCount="indefinite" calcMode="discrete"
+               values="#ff3d7f;#00b4ff;#ffb000;#7a00ff" keyTimes="0;0.25;0.5;0.75"/>
+      <animate attributeName="opacity" values="1;0.45;1" keyTimes="0;0.6;1" dur="0.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="162" height="38" rx="19" fill="#ff3d7f">
+      <animate attributeName="fill" dur="8s" repeatCount="indefinite" calcMode="discrete"
+               values="#ff3d7f;#00b4ff;#ffb000;#7a00ff" keyTimes="0;0.25;0.5;0.75"/>
+    </rect>
+    <rect x="10" y="7" width="142" height="9" rx="4.5" fill="url(#glow)" opacity="0.7">
+      <animate attributeName="opacity" values="0.9;0.3;0.9" keyTimes="0;0.6;1" dur="0.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="611" y="226" fill="#c9cdd6" font-size="14" text-anchor="middle">Your Tuya light</text>
+  <text x="611" y="246" fill="#7d8390" font-size="12" text-anchor="middle">same colour, pulse on every beat</text>
+
+  <text x="28" y="30" fill="#ffffff" font-size="16" font-weight="600">Glowbeat</text>
+  <text x="692" y="30" fill="#7d8390" font-size="11" text-anchor="end">diagram, not footage</text>
+</svg>

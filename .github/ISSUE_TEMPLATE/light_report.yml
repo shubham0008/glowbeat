@@ -1,0 +1,39 @@
+name: Light compatibility report
+description: Tell us whether Glowbeat works with your light (works or not, both help)
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks! Reports like this are how Glowbeat learns which lights work. Never paste local keys."
+  - type: input
+    id: light
+    attributes:
+      label: Brand and model
+      placeholder: "Brand X 9W RGB bulb"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - Yes, everything (colour, fades, beats)
+        - Partly (please describe)
+        - No
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app is it paired with?
+      placeholder: Smart Life / Tuya Smart / brand app
+  - type: textarea
+    id: dps
+    attributes:
+      label: Data points (optional)
+      description: "Output of `python light.py status` or the 'mapping' part of devices.json for this light, WITHOUT the key."
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
